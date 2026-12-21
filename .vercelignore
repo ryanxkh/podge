@@ -1,0 +1,12 @@
+node_modules
+.env*
+.eve
+.next
+.output
+.nitro
+dist
+SESSION.md
+DISCOVERY.md
+.podge
+factory
+Instinct-Conversation-Report.*

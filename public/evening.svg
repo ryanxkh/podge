@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+  <defs>
+    <linearGradient id="evening-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#27215c"/>
+      <stop offset=".32" stop-color="#78427b"/>
+      <stop offset=".64" stop-color="#ef6a73"/>
+      <stop offset="1" stop-color="#ffae71"/>
+    </linearGradient>
+    <radialGradient id="evening-glow" gradientUnits="userSpaceOnUse" cx="288" cy="98" r="142">
+      <stop stop-color="#ffce77"/>
+      <stop offset=".53" stop-color="#ff875b" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#fa5771" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="evening-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff9c4"/>
+      <stop offset=".58" stop-color="#ffdc88"/>
+      <stop offset="1" stop-color="#ff9f67"/>
+    </linearGradient>
+    <linearGradient id="evening-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffaa82"/>
+      <stop offset=".15" stop-color="#ce7087"/>
+      <stop offset=".39" stop-color="#78548a"/>
+      <stop offset=".72" stop-color="#373b78"/>
+      <stop offset="1" stop-color="#182658"/>
+    </linearGradient>
+    <pattern id="evening-screen" patternUnits="userSpaceOnUse" width="3.6" height="3.6" patternTransform="rotate(24)">
+      <circle cx="1.8" cy="1.8" r=".64" fill="#201b55"/>
+    </pattern>
+    <filter id="evening-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .025  0 0 0 0 .06  0 0 0 0 .2  2.2 0 0 0 -.94"/>
+    </filter>
+    <path id="evening-star" d="M0-16C1.1-3.7 2.3-1.3 13 0 2.3 1.3 1.1 3.7 0 16-1.1 3.7-2.3 1.3-13 0-2.3-1.3-1.1-3.7 0-16Z"/>
+    <path id="evening-cypress" d="M-1.3 0V-7Q-8-11-5.3-28L-4-26Q-4.4-40 0-57 3.2-48 3.4-34L4.6-36Q5.8-29 4.8-23L6-24Q7.5-9 1.6-7V0Z"/>
+  </defs>
+
+  <path fill="url(#evening-sky)" d="M0 0H480V115H0Z"/>
+  <path fill="url(#evening-screen)" opacity=".25" d="M0 0H480V115H0Z"/>
+  <path fill="url(#evening-glow)" d="M0 0H480V115H0Z"/>
+  <g fill="#fff2bd">
+    <use href="#evening-star" transform="translate(35 29) scale(.48)"/>
+    <use href="#evening-star" transform="translate(164 27) scale(.67)"/>
+    <use href="#evening-star" transform="translate(387 19) scale(.47)"/>
+    <circle cx="13" cy="12" r=".85"/>
+    <circle cx="76" cy="16" r="1.1"/>
+    <circle cx="101" cy="38" r=".8"/>
+    <circle cx="128" cy="13" r=".8"/>
+    <circle cx="174" cy="19" r="1.15"/>
+    <circle cx="207" cy="37" r=".9"/>
+    <circle cx="233" cy="11" r=".7"/>
+    <circle cx="348" cy="19" r=".8"/>
+    <circle cx="365" cy="44" r="1.1"/>
+    <circle cx="410" cy="37" r=".8"/>
+    <circle cx="434" cy="12" r="1.1"/>
+    <circle cx="468" cy="23" r=".8"/>
+  </g>
+  <circle cx="288" cy="86" r="77" fill="#ffc073" opacity=".1"/>
+  <circle cx="288" cy="86" r="69" fill="#ffba6f" opacity=".15"/>
+  <circle cx="288" cy="86" r="64" fill="url(#evening-sun)"/>
+  <path fill="#ff906c" d="M131 54Q152 53 164 51C181 47 191 52 208 49Q221 47 237 51L256 53ZM309 71 334 68Q352 64 367 65L394 69 429 71Z"/>
+  <path fill="#ffbd80" d="M182 56 213 54 241 56ZM331 74 360 72 392 74ZM87 63 127 61 151 63Z"/>
+  <path fill="#693054" d="M254 67Q260 66 264 70 266 65 273 64 267 67 264 73 260 68 254 67ZM273 57Q277 56 280 59 282 55 286 55 282 57 280 61 277 58 273 57Z"/>
+
+  <path fill="#d65668" d="M0 62Q36 54 66 66C104 83 125 78 155 72 179 66 201 78 224 81S254 80 274 91Q284 97 303 99C332 95 354 82 372 76 395 70 403 76 426 64Q453 50 480 52V114H0Z"/>
+  <path fill="#984169" d="M0 48C35 50 43 68 75 72S115 91 148 85C178 80 196 83 220 92 250 103 271 97 300 108L327 113H0ZM244 113Q267 105 298 103C324 100 333 85 355 86 383 87 397 65 424 64S463 56 480 45V113Z"/>
+  <path fill="#613566" d="M0 79 50 70 109 91 155 95V91H164V88L173 84 183 89V95H191V93H198V99H210V96L216 93 223 96V101H232V104H244V107H255L281 113H0ZM301 113Q321 105 333 105L349 98V93H356V90H363V94H374V87L387 82 398 84V78H402V74H408V79H417V75Q443 72 480 59V113Z"/>
+  <path fill="#ffad82" d="M171 90H174V92H171ZM188 100H192V102H188ZM213 99H216V101H213ZM224 105H229V107H224ZM349 102H353V104H349ZM359 96H362V98H359ZM377 90H381V92H377ZM384 90H387V92H384Z"/>
+
+  <path fill="url(#evening-sea)" d="M0 112H480V180H0Z"/>
+  <path fill="#f69b8e" d="M147 117H263L231 119H165ZM303 119H434L355 121ZM138 123H209L197 125ZM207 125H266L241 127ZM313 128H397L375 130ZM153 134H200L186 136ZM349 137H414L379 139Z"/>
+  <path fill="#363475" opacity=".74" d="M126 125H182L157 128H123ZM325 124H377L370 126H345ZM135 130H240L216 132H176ZM331 132H432L396 135H361ZM128 140H191L172 142H142ZM296 141H398L372 143H323ZM153 150H244L209 153ZM331 150H425L391 154ZM142 161H205L190 164H165ZM278 162H388L356 165H301Z"/>
+  <path fill="#ff9976" d="M229 112H355L330 116H245ZM241 118H345L316 121H257ZM264 122H338L319 125H236ZM244 127H311L335 129 261 130ZM261 132H347L310 135H249ZM231 138H306L282 141H246ZM262 143H329L344 145H277ZM251 149H302L283 152H237ZM274 155H333L314 158H282ZM249 163H304L283 166ZM278 172H323L307 174H289Z"/>
+  <path fill="#ffdf92" d="M243 112H336L321 114H239ZM264 115H346L330 117H252ZM253 119H316L310 121H268ZM270 123H337L305 125H249ZM261 127H307L297 129H246ZM277 131H330L309 133H285ZM247 135H298L291 137H258ZM268 139H321L307 141H274ZM278 144H320L311 146H286ZM255 149H291L274 151H251ZM285 156H314L303 157.8H289ZM267 163H291L286 164.6H263Z"/>
+  <path fill="#ffbb88" d="M186 129H196L191 131H185ZM177 134H186L181 135.6H176ZM199 138H205L203 140H198ZM347 132H360L355 134H345ZM366 138H382L374 140H362ZM336 147H352L349 148.5H335ZM227 156H250L238 157.6H221ZM322 160H343L336 161.6H317ZM203 171H234L226 172.6H193ZM254 176H270L268 177.5H249Z"/>
+
+  <g fill="#29245a">
+    <path d="M0 69H13V73H23V68L32 63 41 68V74H50L56 70 66 76 78 79 87 74 97 78V86H108L129 90H148V94H156V90L163 86 172 91V98H184V102H194V99H201V104H210V109H217V113L239 117 221 119H193L174 123H0Z"/>
+    <path d="M58 52 68 30 78 52H76V64H78V67H76V94H60V67H58V64H60V52Z"/>
+    <path d="M102 81H105Q106 62 123 57V52L126 48 129 52V57Q146 62 147 81H150V84H147V100H105V84H102Z"/>
+    <path d="M68 25V33M126 44V51" stroke="#29245a" stroke-width="1.55"/>
+    <path d="M300 114Q327 111 342 105L361 104 372 99H386V94L395 89 406 94V90H416V83L429 77 444 83 480 70V126H393L373 123H350L337 119H319Z"/>
+    <use href="#evening-cypress" transform="translate(412 96) scale(.46)"/>
+    <use href="#evening-cypress" transform="translate(446 89) scale(.65)"/>
+  </g>
+  <path fill="#81406e" d="M68 30 78 52H72ZM71 53H76V64H71ZM71 67H76V91H71ZM126 57Q145 63 147 81H137Q137 65 126 57ZM128 84H147V98H128ZM87 75 97 79V92H87ZM163 87 172 92V101H163ZM416 84 429 78V93H416Z"/>
+  <path fill="none" stroke="#f7816d" stroke-width="1.25" d="M61 52H78M60 65H78M127 58Q142 65 143 81M109 82H150M418 83 429 77 442 83"/>
+  <path fill="#ffdb91" d="M62 62V57Q63.5 52 65 57V62ZM67 62V57Q68.5 52 70 57V62ZM24 78H27V82H24ZM31 78H34V82H31ZM51 81H54V85H51ZM82 83H85V87H82ZM93 82H96V86H93ZM111 93V88Q113 84 115 88V93ZM119 93V88Q121 84 123 88V93ZM131 93V88Q133 84 135 88V93ZM139 93V88Q141 84 143 88V93ZM158 95H161V98H158ZM165 95H168V98H165ZM179 105H182V107H179ZM196 108H200V110H196ZM206 112H210V114H206ZM342 112H346V114H342ZM359 109H362V111H359ZM374 105H378V107H374ZM392 96H395V100H392ZM399 96H402V100H399ZM420 86H423V90H420Z"/>
+  <circle cx="65.5" cy="73" r="2.6" fill="#ffb879"/>
+  <path fill="#171b4c" d="M0 88 25 84 42 91H54V94H69V89L79 85 98 92V97H112V101H123L133 96 152 102V106H160V103L176 108V113H185L206 120H178L152 126 105 131H0ZM343 122Q355 117 373 116L390 111 409 110 413 103 427 100 436 105 461 92 480 89V129H435L411 126Z"/>
+  <path fill="#ff996f" d="M74 94H78V98H74ZM87 95H91V99H87ZM98 103H102V107H98ZM107 103H111V107H107ZM132 105H135V109H132ZM139 105H142V109H139ZM162 111H166V114H162ZM176 115H180V117H176ZM388 116H392V118H388ZM404 115H408V117H404ZM421 107H425V111H421Z"/>
+
+  <g fill="#111842">
+    <path d="M217 120Q206 130 203 141L217 140ZM221 125 234 141 221 140ZM198 144H238L231 148H205Z"/>
+    <path d="M219 119V145" stroke="#111842" stroke-width="1.3"/>
+    <path d="M201 150H235L223 152H209ZM208 154H226L219 155.5H213Z" opacity=".65"/>
+  </g>
+  <path d="M201 144H237" stroke="#ffcb87" stroke-width="1.1"/>
+
+  <g fill="#0b1439">
+    <use href="#evening-cypress" transform="translate(12 121) scale(.95)"/>
+    <use href="#evening-cypress" transform="translate(29 116) scale(.57)"/>
+    <use href="#evening-cypress" transform="translate(45 127) scale(.73)"/>
+    <path d="M0 105Q20 104 31 113L52 115 68 109 91 117V125H106L117 122 132 129V137Q146 141 154 152L179 159 157 163 132 165 166 180H0Z"/>
+    <use href="#evening-cypress" transform="translate(417 151) scale(.85)"/>
+    <use href="#evening-cypress" transform="translate(437 147) scale(1.15)"/>
+    <use href="#evening-cypress" transform="translate(459 128) scale(1.5)"/>
+    <use href="#evening-cypress" transform="translate(477 127) scale(.81)"/>
+    <path d="M327 180Q349 172 365 170L379 163Q380 155 394 156L405 146Q412 140 425 140L439 131Q446 116 465 113L480 102V180Z"/>
+  </g>
+  <path fill="#ffbf7b" d="M61 120H65V125H61ZM72 120H76V125H72ZM81 120H85V125H81ZM112 131H116V135H112ZM121 131H125V135H121Z"/>
+  <path d="M0 0H480V180H0Z" filter="url(#evening-paper)" opacity=".15"/>
+</svg>

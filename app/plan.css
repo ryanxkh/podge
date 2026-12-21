@@ -1,0 +1,168 @@
+.detail {
+  padding-top: 24px;
+}
+.tools {
+  margin-bottom: 24px;
+}
+.plan-intro {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.plan-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.plan-intro h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 6px 0;
+}
+.plan-intro p,
+.meta {
+  color: var(--muted);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font: 11px/1.5 var(--font-geist-mono), monospace;
+}
+.summary {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.summary p {
+  margin-top: 6px;
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+}
+.options {
+  margin-top: 28px;
+}
+.options > .row {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.options > .row span,
+.times p,
+.timing,
+.terms {
+  font-size: 13px;
+  color: var(--muted);
+}
+.option-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.schedule {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.schedule:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.item-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.price,
+.schedule time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.price {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.times li + li {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.times time {
+  margin-right: 8px;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.times p,
+.terms p + p {
+  margin-top: 4px;
+}
+.itinerary {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.itinerary li,
+.timing,
+.timing span {
+  display: flex;
+  gap: 8px;
+}
+.itinerary li {
+  align-items: baseline;
+}
+.itinerary time {
+  color: var(--muted);
+  min-width: 72px;
+}
+.timing {
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.timing span {
+  align-items: center;
+  gap: 6px;
+}
+.terms {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (max-width: 700px) {
+  .detail {
+    padding-top: 12px;
+  }
+  .tools {
+    margin-bottom: 16px;
+  }
+  .plan-intro {
+    gap: 16px;
+  }
+  .plan-intro p {
+    font-size: 13px;
+  }
+  .summary {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .option-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .schedule {
+    padding: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .plan-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

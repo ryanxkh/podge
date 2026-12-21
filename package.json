@@ -1,0 +1,47 @@
+{
+  "name": "podge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#*": "./agent/*",
+    "#evals/*": "./evals/*"
+  },
+  "scripts": {
+    "build": "eve build && next build",
+    "deploy": "eve deploy",
+    "dev": "PODGE_LOCAL_DEMO=1 NEXT_TELEMETRY_DISABLED=1 EVE_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1",
+    "dev:agent": "PODGE_LOCAL_DEMO=1 EVE_TELEMETRY_DISABLED=1 eve dev --no-ui",
+    "eval": "eve eval",
+    "factory:route": "node factory/routes.mjs",
+    "factory:station": "node factory/station.mjs",
+    "factory:thread": "node factory/rehearse.mjs",
+    "factory:check": "node factory/routes.mjs check && npm run typecheck && node --test factory/check.mjs && npm run factory:thread",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@linqapp/sdk": "0.47.1",
+    "@neondatabase/serverless": "1.2.2",
+    "@vercel/connect": "2.9.2",
+    "@vercel/passport": "2.0.0",
+    "ai": "7.1.15",
+    "chat": "4.47.0",
+    "eve": "1.20.0",
+    "geist": "1.10.0",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.x",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}
