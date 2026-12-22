@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { githubConfig, readCookie } from "./github.ts";
 import { localDemo } from "./mode.ts";
 
 const cookie = "podge_demo";
@@ -17,6 +18,11 @@ export async function getOwner(request: Request) {
       ?.slice(cookie.length + 1);
     if (!token || !/^[0-9a-f-]{36}$/.test(token)) return null;
     return `local:${createHash("sha256").update(token).digest("hex")}`;
+  }
+
+  const github = githubConfig(process.env, request);
+  if (github !== undefined) {
+    return github && (await readCookie(request, github, "session")) ? github.principal : null;
   }
 
   const token = request.headers.get("x-vercel-oidc-passport-token");

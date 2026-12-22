@@ -7,7 +7,10 @@ const pairing = imessagePairing(process.env);
 
 export default pairing
   ? linqChannel({
-      credentials: connectLinqCredentials(pairing.connector),
+      credentials:
+        pairing.connector !== undefined
+          ? connectLinqCredentials(pairing.connector)
+          : { apiKey: pairing.apiKey, signingSecret: pairing.signingSecret },
       turnPolicy: "queue",
       onMessage: pairing.onMessage,
     })

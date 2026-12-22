@@ -5,20 +5,48 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight, Layers2, Search } from "lucide-react";
 import type { Artifact } from "../agent/lib/artifact";
-import { useLibrary } from "./client";
+import { notifyLogout, useLibrary } from "./client";
 import { cover, formatDay, formatTime, isPick, statusOf } from "./format";
 
 export function Status({ plan }: { plan: Artifact }) {
   return <span className={`status ${plan.outcome.kind}`}>{statusOf(plan)}</span>;
 }
 
-export function LoadError({ message, retry }: { message: string; retry: () => void }) {
+export function SignOut() {
+  const [failed, setFailed] = useState(false);
+  async function logout() {
+    const response = await fetch("/api/auth/logout", {
+      method: "POST",
+      headers: { "x-podge-client": "web" },
+      redirect: "error",
+    }).catch(() => null);
+    if (!response?.ok) return setFailed(true);
+    notifyLogout();
+    window.location.replace("/artifacts");
+  }
+  return (
+    <div>
+      <button className="text-link" type="button" onClick={logout}>Sign out</button>
+      {failed && <p role="alert">Couldn’t sign out. Try again.</p>}
+    </div>
+  );
+}
+
+export function LoadError({ message, retry, signIn, id }: {
+  message: string; retry: () => void; signIn: boolean; id?: string;
+}) {
   return (
     <div className="load-error" role="alert">
       <p>{message}</p>
-      <button className="secondary" type="button" onClick={retry}>
-        Try again
-      </button>
+      {signIn ? (
+        <a className="secondary" href={id ? `/api/auth/github?artifact=${encodeURIComponent(id)}` : "/api/auth/github"}>
+          Sign in with GitHub
+        </a>
+      ) : (
+        <button className="secondary" type="button" onClick={retry}>
+          Try again
+        </button>
+      )}
     </div>
   );
 }
@@ -45,9 +73,17 @@ function ArtifactRow({ plan }: { plan: Artifact }) {
 }
 
 export function ArtifactLibrary() {
-  const { data: plans, error, retry } = useLibrary();
+  const { data: plans, error, retry, signIn, signOut } = useLibrary();
+  return (
+    <>
+      {error ? <LoadError message={error.message} retry={retry} signIn={signIn} /> : <LibraryContents plans={plans} />}
+      {signOut && <SignOut />}
+    </>
+  );
+}
+
+function LibraryContents({ plans }: { plans?: Artifact[] }) {
   const [search, setSearch] = useState("");
-  if (error) return <LoadError message={error.message} retry={retry} />;
   if (!plans) {
     return (
       <div role="status" className="skeleton">

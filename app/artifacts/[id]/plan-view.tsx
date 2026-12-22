@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ArrowLeft, Clock3, Download, Route } from "lucide-react";
 import type { Artifact, Option } from "../../../agent/lib/artifact";
 import { useArtifact } from "../../client";
-import { LoadError, Status } from "../../components";
+import { LoadError, SignOut, Status } from "../../components";
 import { cover, exportPlan, formatDay, formatTime, isPick, price, summaryOf } from "../../format";
 
 function Schedule({ options, recommended }: { options: Option[]; recommended: boolean }) {
@@ -93,7 +93,7 @@ function Schedules({ plan }: { plan: Artifact }) {
 }
 
 export function PlanView({ id }: { id: string }) {
-  const { data: plan, error, retry } = useArtifact(id);
+  const { data: plan, error, retry, signIn, signOut } = useArtifact(id);
   return (
     <div className="detail">
       <div className="row tools">
@@ -112,7 +112,7 @@ export function PlanView({ id }: { id: string }) {
           <p>This artifact isn’t in your library.</p>
         </section>
       ) : error ? (
-        <LoadError message={error.message} retry={retry} />
+        <LoadError message={error.message} retry={retry} signIn={signIn} id={id} />
       ) : !plan ? (
         <div className="skeleton tall" role="status">
           <span className="sr-only">Loading artifact…</span>
@@ -136,6 +136,7 @@ export function PlanView({ id }: { id: string }) {
           <Schedules plan={plan} />
         </>
       )}
+      {signOut && <SignOut />}
     </div>
   );
 }

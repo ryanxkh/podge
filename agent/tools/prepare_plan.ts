@@ -3,19 +3,15 @@ import { defineTool } from "eve/tools";
 import { z } from "zod";
 import { requestText } from "../lib/artifact.ts";
 import type { Answer } from "../lib/conversation.ts";
+import { canonicalOrigin } from "../lib/origin.ts";
 import { replyInThread, type Thread } from "../lib/thread.ts";
 
 const thread = defineState<Thread | null>("podge.thread", () => null);
 
-function response({ reply, focus }: Answer) {
-  const origin = process.env.PODGE_ORIGIN;
-  if (
-    focus &&
-    origin &&
-    URL.canParse(origin) &&
-    new URL(origin).origin === origin &&
-    origin.startsWith("https://")
-  ) {
+function response({ reply, focus }: Answer, principalId: string | undefined) {
+  if (principalId?.startsWith("imessage:")) return { reply };
+  const origin = canonicalOrigin(process.env.PODGE_ORIGIN);
+  if (focus && origin) {
     return { reply, artifactUrl: `${origin}/artifacts/${focus.id}` };
   }
   return { reply };
@@ -50,6 +46,6 @@ export default defineTool({
       search
     );
     if (next) thread.update(() => next);
-    return response(answer);
+    return response(answer, ctx.session.auth.current?.principalId);
   },
 });

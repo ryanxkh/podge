@@ -1,5 +1,6 @@
 import { defineChannel, GET } from "eve/channels";
 import { artifactId } from "../lib/artifact.ts";
+import { githubConfig } from "../lib/github.ts";
 import { localDemo } from "../lib/mode.ts";
 import { getOwner, newDemoCookie } from "../lib/owner.ts";
 import { listArtifacts, readArtifact } from "../lib/store.ts";
@@ -18,6 +19,12 @@ async function read(request: Request, id?: string) {
   if (request.headers.get("x-podge-client") !== "web" || (site && site !== "same-origin")) {
     return json({ error: "Open the private artifact library to view this." }, 403);
   }
+  const response = await load(request, id);
+  if (githubConfig(process.env, request)) response.headers.set("x-podge-auth", "github");
+  return response;
+}
+
+async function load(request: Request, id?: string) {
   try {
     const owner = await getOwner(request);
     if (!owner) {
